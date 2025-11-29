@@ -1,0 +1,18 @@
+---
+version: "3"
+services:
+  bankservice:
+    build: ./bank
+    ports:
+      - "9080:80"
+  payservice:
+    build: ./pay
+    ports:
+      - "9081:80"
+  loadbalancer:
+    build: ./LB
+    ports:
+      - "5555:80"
+    depends_on:
+      - bankservice
+      - payservice
